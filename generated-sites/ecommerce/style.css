@@ -1,0 +1,7 @@
+body {display: flex;justify-content: center;align-items: center;height: 100vh;}
+.product {width: 200px; margin: 20px; border: 1px solid #ccc; padding: 10px;}
+.product img {width: 100%;}
+.product h2 {color: #333;}
+.product p {color: #666;}
+.product button {background-color: #333; color: #fff; border: none; padding: 10px 20px;}
+.product button:hover {background-color: #555;}

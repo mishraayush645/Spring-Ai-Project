@@ -1,14 +1,16 @@
 package org.springollama.springaiollama.controller;
 
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.springollama.springaiollama.service.WebsiteBuilderService;
+import reactor.core.publisher.Flux;
 
-@Controller
-@RequestMapping("/weather")
-
+@RestController
+@RequestMapping("/website")
 public class WebsiteBuilderController {
 
     private WebsiteBuilderService websiteBuilderService;
@@ -19,7 +21,7 @@ public class WebsiteBuilderController {
     }
 
     @PostMapping
-    public String generateWebsite(@RequestBody String message){
+    public Flux<String> generateWebsite(@RequestBody String message){
         return websiteBuilderService.generateWebsite(message);
     }
 
